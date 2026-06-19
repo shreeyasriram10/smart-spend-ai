@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartSpend AI - Personal Finance & Expense Tracker</title>
+  <meta
+    name="description"
+    content="SmartSpend AI is a colorful personal finance dashboard to track income, expenses, budgets, savings goals, and smart insights."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__orb"></div>
+    <div class="loader__content">
+      <p class="loader__eyebrow">SmartSpend AI</p>
+      <h1>Preparing your money command center</h1>
+      <div class="loader__bars">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="#dashboard">
+        <span class="brand__icon">S</span>
+        <span>
+          <strong>SmartSpend AI</strong>
+          <small>Personal Finance Dashboard</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="siteNav">
+        <a href="#dashboard" class="nav__link active">Dashboard</a>
+        <a href="#transactions" class="nav__link">Transactions</a>
+        <a href="#budget" class="nav__link">Budget</a>
+        <a href="#savings" class="nav__link">Savings</a>
+        <a href="#insights" class="nav__link">Insights</a>
+        <a href="#reports" class="nav__link">Reports</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <span class="theme-toggle__icon">🌙</span>
+          <span class="theme-toggle__text">Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section" id="dashboard">
+        <div class="hero__content">
+          <p class="section-tag">Fintech dashboard</p>
+          <h1>Take Control of Your Money with SmartSpend AI</h1>
+          <p class="hero__copy">
+            Track income, manage expenses, set budgets, and get smart financial insights in one beautiful dashboard.
+          </p>
+          <div class="hero__actions">
+            <a href="#add-transaction" class="button button--primary">Add Transaction</a>
+            <a href="#reports" class="button button--ghost">View Report</a>
+          </div>
+          <div class="hero__stats">
+            <article class="mini-stat glass reveal">
+              <span>💰</span>
+              <div>
+                <strong id="heroBalance">₹0</strong>
+                <small>Live balance</small>
+              </div>
+            </article>
+            <article class="mini-stat glass reveal">
+              <span>📈</span>
+              <div>
+                <strong id="heroSavingsRate">0%</strong>
+                <small>Savings rate</small>
+              </div>
+            </article>
+            <article class="mini-stat glass reveal">
+              <span>🚀</span>
+              <div>
+                <strong id="heroHealthScore">100</strong>
+                <small>Health score</small>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero-card hero-card--floating">
+            <span>💳</span>
+            <strong>Cash Flow</strong>
+            <small>Income vs expenses in real time</small>
+          </div>
+          <div class="hero-card hero-card--secondary">
+            <span>📊</span>
+            <strong>Smart Insights</strong>
+            <small>Instant money tips based on behavior</small>
+          </div>
+          <div class="hero-card hero-card--accent">
+            <span>🎯</span>
+            <strong>Savings Goals</strong>
+            <small>Stay focused on your milestones</small>
+          </div>
+          <div class="hero-emoji hero-emoji--one">💰</div>
+          <div class="hero-emoji hero-emoji--two">📊</div>
+          <div class="hero-emoji hero-emoji--three">💳</div>
+          <div class="hero-emoji hero-emoji--four">🚀</div>
+        </div>
+      </section>
+
+      <section class="summary section">
+        <div class="section-heading">
+          <div>
+            <p class="section-tag">Financial snapshot</p>
+            <h2>Your money at a glance</h2>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card card-balance reveal">
+            <div class="summary-card__icon">💼</div>
+            <p>Total Balance</p>
+            <h3 id="totalBalance">₹0</h3>
+            <small>Available money after expenses</small>
+          </article>
+          <article class="summary-card card-income reveal">
+            <div class="summary-card__icon">📥</div>
+            <p>Total Income</p>
+            <h3 id="totalIncome">₹0</h3>
+            <small>All income sources combined</small>
+          </article>
+          <article class="summary-card card-expense reveal">
+            <div class="summary-card__icon">📤</div>
+            <p>Total Expenses</p>
+            <h3 id="totalExpenses">₹0</h3>
+            <small>Everything spent this cycle</small>
+          </article>
+          <article class="summary-card card-savings reveal">
+            <div class="summary-card__icon">🏦</div>
+            <p>Total Savings</p>
+            <h3 id="totalSavings">₹0</h3>
+            <small>Income left after expenses</small>
+          </article>
+          <article class="summary-card card-budget reveal">
+            <div class="summary-card__icon">🎯</div>
+            <p>Monthly Budget</p>
+            <h3 id="monthlyBudgetCard">₹0</h3>
+            <small>Your current spending target</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace section">
+        <div class="workspace__main">
+          <section class="panel glass reveal" id="add-transaction">
+            <div class="panel__header">
+              <div>
+                <p class="section-tag">Money movement</p>
+                <h2>Add Transaction</h2>
+              </div>
+            </div>
+
+            <form id="transactionForm" class="form-grid">
+              <label>
+                <span>Transaction Title</span>
+                <input type="text" id="title" placeholder="Salary, Grocery run, Netflix" required>
+              </label>
+              <label>
+                <span>Amount</span>
+                <input type="number" id="amount" min="0" step="0.01" placeholder="5000" required>
+              </label>
+              <label>
+                <span>Type</span>
+                <select id="type" required>
+                  <option value="">Select type</option>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </label>
+              <label>
+                <span>Category</span>
+                <select id="category" required></select>
+              </label>
+              <label>
+                <span>Date</span>
+                <input type="date" id="date" required>
+              </label>
+              <label>
+                <span>Notes</span>
+                <textarea id="notes" rows="4" placeholder="Add a note to remember this transaction"></textarea>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="button button--primary">Add Transaction</button>
+                <button type="button" class="button button--ghost" id="openQuickTips">Quick Tips</button>
+              </div>
+              <p class="form-message" id="formMessage" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel glass reveal" id="transactions">
+            <div class="panel__header">
+              <div>
+                <p class="section-tag">History</p>
+                <h2>Transaction Timeline</h2>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <label class="search-field">
+                <span>🔎</span>
+                <input type="search" id="searchInput" placeholder="Search title or notes">
+              </label>
+              <select id="filterType">
+                <option value="all">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <select id="filterCategory"></select>
+              <select id="sortTransactions">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="highest">Highest Amount</option>
+                <option value="lowest">Lowest Amount</option>
+              </select>
+            </div>
+
+            <div class="transactions-list" id="transactionsList"></div>
+          </section>
+        </div>
+
+        <aside class="workspace__side">
+          <section class="panel glass reveal" id="budget">
+            <div class="panel__header">
+              <div>
+                <p class="section-tag">Budget control</p>
+                <h2>Budget Tracker</h2>
+              </div>
+            </div>
+
+            <form id="budgetForm" class="stack-form">
+              <label>
+                <span>Monthly Budget Amount</span>
+                <input type="number" id="budgetAmount" min="0" step="0.01" placeholder="25000">
+              </label>
+              <button type="submit" class="button button--secondary">Save Budget</button>
+            </form>
+
+            <div class="metric-list">
+              <div class="metric-row"><span>Monthly Budget</span><strong id="budgetValue">₹0</strong></div>
+              <div class="metric-row"><span>Total Spent</span><strong id="spentValue">₹0</strong></div>
+              <div class="metric-row"><span>Remaining</span><strong id="remainingBudget">₹0</strong></div>
+              <div class="metric-row"><span>Usage</span><strong id="budgetUsage">0%</strong></div>
+            </div>
+            <div class="progress">
+              <div class="progress__bar" id="budgetProgress"></div>
+            </div>
+            <p class="status-message" id="budgetStatus">Set a monthly budget to start tracking your spending rhythm.</p>
+          </section>
+
+          <section class="panel glass reveal" id="savings">
+            <div class="panel__header">
+              <div>
+                <p class="section-tag">Goal builder</p>
+                <h2>Savings Goal</h2>
+              </div>
+            </div>
+
+            <form id="savingsForm" class="stack-form">
+              <label>
+                <span>Goal Name</span>
+                <input type="text" id="goalName" placeholder="Emergency Fund">
+              </label>
+              <label>
+                <span>Target Amount</span>
+                <input type="number" id="goalTarget" min="0" step="0.01" placeholder="100000">
+              </label>
+              <label>
+                <span>Current Saved Amount</span>
+                <input type="number" id="goalSaved" min="0" step="0.01" placeholder="25000">
+              </label>
+              <button type="submit" class="button button--accent">Save Goal</button>
+            </form>
+
+            <div class="metric-list">
+              <div class="metric-row"><span>Goal</span><strong id="goalTitle">No goal yet</strong></div>
+              <div class="metric-row"><span>Target</span><strong id="goalTargetValue">₹0</strong></div>
+              <div class="metric-row"><span>Saved</span><strong id="goalSavedValue">₹0</strong></div>
+              <div class="metric-row"><span>Remaining</span><strong id="goalRemaining">₹0</strong></div>
+              <div class="metric-row"><span>Progress</span><strong id="goalProgressText">0%</strong></div>
+            </div>
+            <div class="progress progress--ring">
+              <div class="progress-ring" id="goalRing">
+                <span id="goalRingLabel">0%</span>
+              </div>
+            </div>
+            <p class="status-message" id="goalStatus">Create a savings goal and build momentum one deposit at a time.</p>
+          </section>
+        </aside>
+      </section>
+
+      <section class="section" id="insights">
+        <div class="section-heading">
+          <div>
+            <p class="section-tag">Smart guidance</p>
+            <h2>AI-like Spending Insights</h2>
+          </div>
+        </div>
+        <div class="insights-grid" id="insightsGrid"></div>
+      </section>
+
+      <section class="section" id="charts">
+        <div class="section-heading">
+          <div>
+            <p class="section-tag">Visual analytics</p>
+            <h2>Charts & Reports</h2>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <article class="panel glass reveal">
+            <div class="panel__header">
+              <h3>Expense by Category</h3>
+            </div>
+            <div class="chart-list" id="categoryChart"></div>
+          </article>
+
+          <article class="panel glass reveal">
+            <div class="panel__header">
+              <h3>Income vs Expense</h3>
+            </div>
+            <div class="bar-comparison">
+              <div class="bar-column">
+                <div class="bar-column__chart">
+                  <div class="bar-column__bar income-bar" id="incomeBar"></div>
+                </div>
+                <strong id="incomeBarValue">₹0</strong>
+                <span>Income</span>
+              </div>
+              <div class="bar-column">
+                <div class="bar-column__chart">
+                  <div class="bar-column__bar expense-bar" id="expenseBar"></div>
+                </div>
+                <strong id="expenseBarValue">₹0</strong>
+                <span>Expense</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel glass reveal">
+            <div class="panel__header">
+              <h3>Budget Usage</h3>
+            </div>
+            <div class="radial-card">
+              <div class="progress-ring progress-ring--large" id="budgetRing">
+                <span id="budgetRingLabel">0%</span>
+              </div>
+              <p id="budgetRingMessage">Budget tracking appears here.</p>
+            </div>
+          </article>
+
+          <article class="panel glass reveal">
+            <div class="panel__header">
+              <h3>Savings Goal Progress</h3>
+            </div>
+            <div class="radial-card">
+              <div class="progress-ring progress-ring--large" id="goalChartRing">
+                <span id="goalChartLabel">0%</span>
+              </div>
+              <p id="goalChartMessage">Savings goal progress appears here.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="reports">
+        <div class="section-heading">
+          <div>
+            <p class="section-tag">Performance review</p>
+            <h2>Monthly Report</h2>
+          </div>
+        </div>
+
+        <article class="report-card glass reveal">
+          <div class="report-grid">
+            <div class="report-item"><span>Total Income</span><strong id="reportIncome">₹0</strong></div>
+            <div class="report-item"><span>Total Expenses</span><strong id="reportExpenses">₹0</strong></div>
+            <div class="report-item"><span>Net Balance</span><strong id="reportBalance">₹0</strong></div>
+            <div class="report-item"><span>Highest Spending Category</span><strong id="reportTopCategory">None</strong></div>
+            <div class="report-item"><span>Savings Percentage</span><strong id="reportSavingsPercent">0%</strong></div>
+            <div class="report-item"><span>Budget Status</span><strong id="reportBudgetStatus">No budget set</strong></div>
+            <div class="report-item"><span>Transactions</span><strong id="reportCount">0</strong></div>
+            <div class="report-item"><span>Financial Health Score</span><strong id="reportHealthScore">100 / 100</strong></div>
+          </div>
+          <div class="health-banner" id="healthBanner">
+            <strong>Excellent financial health</strong>
+            <p>Your spending pattern looks balanced and disciplined.</p>
+          </div>
+        </article>
+
+        <div class="report-actions reveal">
+          <button class="button button--primary" id="downloadReport">Download Finance Report</button>
+          <button class="button button--danger" id="resetData">Reset All Data</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer glass reveal">
+      <div>
+        <strong>SmartSpend AI © 2026</strong>
+        <p>Created by Shreeya S</p>
+      </div>
+      <div class="footer__links">
+        <a href="#" aria-label="GitHub">GitHub</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Portfolio">Portfolio</a>
+      </div>
+    </footer>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="modal" id="tipsModal" aria-hidden="true">
+    <div class="modal__card glass">
+      <button class="modal__close" id="closeModal" aria-label="Close tips">×</button>
+      <p class="section-tag">Quick money moves</p>
+      <h3>Build stronger financial habits</h3>
+      <ul class="tips-list">
+        <li>Pay yourself first by automating savings.</li>
+        <li>Track food and shopping weekly to spot leaks early.</li>
+        <li>Keep fixed bills below half your income when possible.</li>
+        <li>Review your dashboard every weekend to stay in control.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
