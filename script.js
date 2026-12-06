@@ -137,6 +137,15 @@ function saveState() {
   localStorage.setItem(STORAGE_KEYS.darkMode, String(state.darkMode));
 }
 
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function formatCurrency(value) {
   return currencyFormatter.format(Number.isFinite(value) ? value : 0);
 }
@@ -336,14 +345,14 @@ function renderTransactions() {
         <article class="transaction-card">
           <div class="transaction-card__icon">${icon}</div>
           <div>
-            <h3>${transaction.title}</h3>
+            <h3>${escapeHTML(transaction.title)}</h3>
             <div class="transaction-card__meta">
-              <span class="transaction-tag">${transaction.category}</span>
+              <span class="transaction-tag">${escapeHTML(transaction.category)}</span>
               <span class="transaction-tag">${transaction.type === "income" ? "Income" : "Expense"}</span>
               <span class="transaction-tag">${formatDate(transaction.date)}</span>
             </div>
-            <p>${transaction.notes || "No notes added for this transaction."}</p>
-            <button class="delete-btn" data-id="${transaction.id}" type="button">Delete</button>
+            <p>${transaction.notes ? escapeHTML(transaction.notes) : "No notes added for this transaction."}</p>
+            <button class="delete-btn" data-id="${escapeHTML(transaction.id)}" type="button">Delete</button>
           </div>
           <div class="transaction-amount ${transaction.type}">
             ${transaction.type === "income" ? "+" : "-"}${formatCurrency(transaction.amount)}
@@ -522,7 +531,7 @@ function renderCategoryChart() {
       return `
         <div class="chart-row">
           <div class="chart-row__top">
-            <strong>${icon} ${category}</strong>
+            <strong>${icon} ${escapeHTML(category)}</strong>
             <span>${formatCurrency(amount)} • ${percentage}%</span>
           </div>
           <div class="chart-row__bar">
