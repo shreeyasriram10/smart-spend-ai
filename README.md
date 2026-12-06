@@ -48,4 +48,4 @@ script.js    # state, localStorage persistence, rendering, insights, report expo
 
 Built by [Shreeya S](https://github.com/shreeyasriram10).
 
-License: not yet specified.
+License: [MIT](LICENSE).
